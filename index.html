@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Ceia de Natal da Nona Lucinda — 100 receitas em 4 volumes</title>
+<meta name="description" content="100 receitas tradicionais de ceia de Natal em 4 volumes, com medidas certinhas, cardápios prontos para 4, 8 e 12 pessoas e garantia de 7 dias." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Besley:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde:#1E3D2B;
+    --verde-escuro:#142B1E;
+    --vermelho:#A61E2B;
+    --vermelho-escuro:#861623;
+    --dourado:#C6A15B;
+    --dourado-claro:#E4C98C;
+    --creme:#FAF6EE;
+    --creme-2:#F3EBDB;
+    --tinta:#22301F;
+    --tinta-suave:#5A6353;
+    --linha:#E2D7C0;
+    --branco:#FFFDF8;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{
+    margin:0;overflow-x:clip;
+    background:var(--creme);
+    color:var(--tinta);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;
+    line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3,.serif{font-family:"Besley",Georgia,serif;line-height:1.12;margin:0}
+  p{margin:0}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  section{padding:68px 0;scroll-margin-top:64px}
+  .eyebrow{
+    display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;
+    font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--vermelho);
+  }
+  .eyebrow::before,.eyebrow::after{content:"";width:24px;height:2px;background:var(--dourado);flex:none}
+  h2{font-size:clamp(29px,7.4vw,44px);font-weight:600;margin:14px auto 14px;max-width:23ch;text-align:center}
+  h2 em{font-style:italic;color:var(--vermelho)}
+  .lead{font-size:17.5px;color:var(--tinta-suave);max-width:60ch;margin:0 auto;text-align:center}
+
+  /* ---------- barra superior fixa: Natal + timer ---------- */
+  .promo-bar{
+    position:sticky;top:0;z-index:60;
+    background:linear-gradient(90deg,var(--vermelho-escuro),var(--vermelho) 55%,var(--vermelho-escuro));
+    color:#FFF3E2;box-shadow:0 4px 16px rgba(134,22,35,.35);
+  }
+  .promo-inner{
+    max-width:1040px;margin:0 auto;padding:7px 14px;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;
+    font-size:13.5px;font-weight:700;line-height:1.35;text-align:center;
+  }
+  .promo-dias{display:inline-flex;align-items:center;gap:8px}
+  .promo-dias svg{color:var(--dourado-claro);flex:none}
+  .promo-dias strong{color:#fff;font-weight:800}
+  .promo-timer{
+    display:inline-flex;align-items:center;gap:7px;
+    background:rgba(0,0,0,.24);border:1px solid rgba(255,243,226,.35);
+    border-radius:999px;padding:2px 12px 2px 10px;white-space:nowrap;
+  }
+  .promo-timer svg{color:var(--dourado-claro);flex:none}
+  .promo-timer time{font-variant-numeric:tabular-nums;font-weight:800;color:#fff;letter-spacing:.04em}
+
+  /* ---------- botões: brilho + pulsar ---------- */
+  .btn{
+    position:relative;overflow:hidden;isolation:isolate;
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:58px;padding:15px 30px;border-radius:999px;
+    background:linear-gradient(180deg,#BE2735,var(--vermelho) 60%,var(--vermelho-escuro));
+    color:#FFF7EA;text-decoration:none;
+    font-weight:800;font-size:16px;letter-spacing:.05em;text-transform:uppercase;text-align:center;
+    box-shadow:0 12px 26px rgba(166,30,43,.34);
+    animation:pulso 1.9s ease-in-out infinite;
+  }
+  .btn::after{
+    content:"";position:absolute;top:-10%;bottom:-10%;left:-80%;width:45%;z-index:1;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);
+    transform:skewX(-20deg);pointer-events:none;
+    animation:brilho 2.7s ease-in-out infinite;
+  }
+  @keyframes pulso{
+    0%,100%{transform:scale(1);filter:brightness(1)}
+    50%{transform:scale(1.035);filter:brightness(1.07)}
+  }
+  @keyframes brilho{
+    0%{left:-80%}
+    55%,100%{left:135%}
+  }
+  .btn:hover{animation-play-state:paused}
+  .btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--dourado);outline-offset:3px}
+  .btn.verde{background:linear-gradient(180deg,#26503A,var(--verde) 60%,var(--verde-escuro));box-shadow:0 12px 26px rgba(30,61,43,.32)}
+  .btn svg{flex:none;position:relative;z-index:2}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;margin-top:24px}
+  .garantia-mini{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:20px;font-size:14.5px;color:var(--tinta-suave)}
+  .garantia-mini span{display:inline-flex;align-items:center;gap:7px}
+  .garantia-mini svg{color:var(--verde);flex:none}
+  .aviso-checkout{
+    margin:18px auto 0;font-size:13.5px;color:#7A5A1E;background:#FBF1DA;
+    border:1px dashed var(--dourado);border-radius:10px;padding:10px 14px;max-width:56ch;text-align:center;
+  }
+  .aviso-checkout strong{color:#5F440F}
+
+  /* ---------- hero (verde escuro, centralizada) ---------- */
+  .hero{
+    position:relative;overflow:hidden;text-align:center;color:var(--creme);
+    padding:46px 0 58px;
+    background:
+      radial-gradient(640px 340px at 50% -90px,rgba(198,161,91,.30),transparent 65%),
+      linear-gradient(180deg,#26503A,var(--verde) 52%,var(--verde-escuro));
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:10px;height:8px;pointer-events:none;
+    background:
+      radial-gradient(circle at 4px 4px,var(--dourado-claro) 2.6px,transparent 3.4px),
+      radial-gradient(circle at 4px 4px,#D64550 2.6px,transparent 3.4px);
+    background-size:44px 8px,44px 8px;background-position:0 0,22px 0;background-repeat:repeat-x;opacity:.85;
+  }
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:26px;justify-items:center;max-width:780px}
+  .hero .eyebrow{
+    display:inline-flex;border:1px solid rgba(228,201,140,.55);border-radius:999px;
+    padding:7px 16px;color:var(--dourado-claro);background:rgba(20,43,30,.45);
+  }
+  .hero .eyebrow::before,.hero .eyebrow::after{display:none}
+  .hero h1{font-size:clamp(36px,9.6vw,58px);font-weight:600;margin:18px auto 0;max-width:16ch;color:var(--creme)}
+  .hero h1 em{font-style:italic;color:var(--dourado-claro)}
+  .hero .sub{font-size:18px;color:#D8E2D2;max-width:54ch;margin:0 auto}
+  .hero .sub strong{color:var(--creme)}
+  .hero .cta-row{margin-top:22px;width:100%}
+  .hero .btn{width:min(520px,100%)}
+  .hero .garantia-mini{color:#CBD8C6}
+  .hero .garantia-mini svg{color:var(--dourado-claro)}
+  .hero .aviso-checkout{background:rgba(251,241,218,.10);color:#F0DCAE;border-color:rgba(198,161,91,.65)}
+  .hero .aviso-checkout strong{color:var(--dourado-claro)}
+  .chip{
+    position:absolute;background:var(--branco);border:1px solid var(--linha);border-radius:14px;
+    padding:9px 13px;font-size:13.5px;font-weight:700;color:var(--verde);text-align:left;
+    box-shadow:0 14px 30px rgba(20,43,30,.30);display:flex;align-items:center;gap:8px;z-index:2;
+  }
+  .chip small{display:block;font-weight:500;color:var(--tinta-suave);font-size:12px}
+  .chip.c1{top:16px;left:16px}
+  .chip.c2{bottom:16px;right:16px}
+
+  /* ---------- faixa de benefícios ---------- */
+  .faixa{background:var(--branco);border-bottom:1px solid var(--linha);padding:30px 0}
+  .faixa .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px}
+  .faixa .item{text-align:center;padding:0 6px}
+  .item-icone{
+    display:inline-grid;place-items:center;width:50px;height:50px;border-radius:50%;
+    background:var(--creme-2);color:var(--vermelho);margin-bottom:10px;
+  }
+  .faixa .item strong{display:block;font-family:"Besley",serif;font-size:18.5px;font-weight:600;color:var(--verde);margin-bottom:4px}
+  .faixa .item span{font-size:14px;color:var(--tinta-suave)}
+
+  /* ---------- dor ---------- */
+  .dor-lista{margin:40px auto 0;max-width:820px;border-top:1px solid var(--linha)}
+  .dor-item{display:grid;grid-template-columns:54px 1fr;gap:4px 16px;align-items:start;padding:22px 2px;border-bottom:1px solid var(--linha)}
+  .dor-item .num{
+    grid-row:span 2;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;
+    background:#F7E3E0;color:var(--vermelho);
+  }
+  .dor-item h3{font-size:21px;font-weight:600;color:var(--verde)}
+  .dor-item p{color:var(--tinta-suave);font-size:16px}
+  .dor-virada{
+    margin:36px auto 0;max-width:820px;background:var(--branco);
+    border:1px solid var(--dourado);border-radius:18px;padding:26px;
+    display:flex;gap:18px;align-items:flex-start;box-shadow:0 16px 34px rgba(30,61,43,.08);
+  }
+  .dor-virada svg{flex:none;color:var(--vermelho);margin-top:3px}
+  .dor-virada p{font-size:17.5px}
+  .dor-virada strong{color:var(--vermelho)}
+
+  /* ---------- prévia / volumes (verde) ---------- */
+  #receitas{background:linear-gradient(180deg,var(--verde),var(--verde-escuro));color:var(--creme)}
+  #receitas .eyebrow{color:var(--dourado-claro)}
+  #receitas h2{color:var(--creme)}
+  #receitas h2 em{color:var(--dourado-claro)}
+  #receitas .lead{color:#CBD8C6}
+  .abas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:34px auto 0;max-width:860px}
+  .aba{
+    min-height:50px;padding:11px 18px;border-radius:999px;cursor:pointer;
+    border:1.5px solid rgba(250,246,238,.45);background:transparent;color:var(--creme);
+    font:inherit;font-weight:700;font-size:15px;transition:background .15s,color .15s,border-color .15s;
+  }
+  .aba .n{font-family:"Besley",serif;font-style:italic;font-weight:600;margin-right:7px;color:var(--dourado-claro)}
+  .aba[aria-selected="true"]{background:var(--vermelho);border-color:var(--vermelho);color:#FFF7EA}
+  .painel{
+    margin:22px auto 0;max-width:920px;background:var(--branco);color:var(--tinta);
+    border-radius:22px;padding:32px;display:grid;grid-template-columns:.9fr 1.1fr;gap:38px;
+    box-shadow:0 26px 50px rgba(0,0,0,.28);
+  }
+  .painel[hidden]{display:none}
+  .painel .vol-rotulo{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--vermelho)}
+  .painel .vol-rotulo svg{flex:none}
+  .painel h3{font-size:29px;font-weight:600;margin:10px 0 12px;color:var(--verde)}
+  .painel .vol-desc{color:var(--tinta-suave)}
+  .painel .vol-meta{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+  .painel .vol-meta span{background:var(--creme-2);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;color:var(--verde)}
+  .receitas{list-style:none;margin:0;padding:0}
+  .receitas li{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--linha);font-size:16.5px}
+  .receitas li:last-child{border-bottom:none}
+  .receitas .rnum{font-family:"Besley",serif;font-style:italic;color:var(--dourado);font-weight:600;min-width:30px}
+  .receitas .mais{color:var(--tinta-suave);font-style:italic;font-family:"Besley",serif}
+  .amostra{margin:26px auto 0;max-width:920px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:stretch}
+  .cartao-receita{background:var(--creme);color:var(--tinta);border-radius:22px;padding:30px}
+  .cartao-receita .rotulo{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--vermelho)}
+  .cartao-receita h3{font-size:25px;font-weight:600;margin:10px 0 14px;color:var(--verde)}
+  .cartao-receita .meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14.5px;font-weight:600;color:var(--verde);margin-bottom:16px}
+  .cartao-receita .meta span{display:inline-flex;gap:7px;align-items:center}
+  .cartao-receita blockquote{
+    margin:0;padding:16px 18px;background:var(--branco);border-radius:14px;
+    font-family:"Besley",serif;font-style:italic;font-size:17.5px;color:var(--verde);
+  }
+  .cartao-receita blockquote footer{font-family:"Archivo",sans-serif;font-style:normal;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--vermelho);margin-top:10px}
+  .anatomia{background:rgba(250,246,238,.07);border:1px solid rgba(198,161,91,.5);color:var(--creme);border-radius:22px;padding:30px}
+  .anatomia h3{font-size:23px;font-weight:600;margin-bottom:18px}
+  .anatomia h3 em{color:var(--dourado-claro)}
+  .anatomia ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+  .anatomia li{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:#DCE6D6}
+  .anatomia li svg{flex:none;color:var(--dourado-claro);margin-top:3px}
+  .anatomia li strong{color:var(--creme)}
+
+  /* ---------- bônus (vermelho) ---------- */
+  .bonus{background:linear-gradient(180deg,#B42332,var(--vermelho) 45%,var(--vermelho-escuro));color:var(--creme)}
+  .bonus .eyebrow{color:var(--dourado-claro)}
+  .bonus h2{color:var(--creme)}
+  .bonus h2 em{color:var(--dourado-claro)}
+  .bonus .lead{color:#F3D9D9}
+  .bonus-lista{margin:40px auto 0;max-width:920px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .bonus-item{background:var(--branco);color:var(--tinta);border-radius:20px;padding:28px;position:relative;box-shadow:0 22px 44px rgba(0,0,0,.22)}
+  .bonus-icone{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--creme-2);color:var(--vermelho);vertical-align:middle}
+  .bonus-item .bnum{display:inline-block;vertical-align:middle;margin-left:12px;font-family:"Besley",serif;font-style:italic;font-size:34px;font-weight:600;color:var(--dourado);line-height:1}
+  .bonus-item h3{font-size:23px;font-weight:600;margin:16px 0 10px;color:var(--verde)}
+  .bonus-item p{color:var(--tinta-suave);font-size:16px}
+  .bonus-item .tag{
+    position:absolute;top:24px;right:24px;background:var(--verde);color:#FFF3E2;
+    font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    padding:5px 11px;border-radius:999px;
+  }
+  .bonus-nota{margin:28px auto 0;font-size:16.5px;color:#F3D9D9;max-width:72ch;text-align:center}
+  .bonus-nota strong{color:var(--dourado-claro)}
+
+  /* ---------- quem é a nona (verde) ---------- */
+  .nona-sec{background:linear-gradient(180deg,var(--verde),var(--verde-escuro));color:var(--creme)}
+  .nona-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:52px;align-items:center;max-width:920px;margin:0 auto}
+  .nona-foto img{aspect-ratio:4/5;object-position:center top;border-radius:999px 999px 24px 24px;border:5px solid rgba(228,201,140,.65);background:#fff}
+  .nona-texto .eyebrow{justify-content:flex-start;color:var(--dourado-claro)}
+  .nona-texto .eyebrow::after{display:none}
+  .nona-texto h2{color:var(--creme);text-align:left;margin-left:0}
+  .nona-texto h2 em{color:var(--dourado-claro)}
+  .nona-texto p{color:#CBD8C6;font-size:17.5px;max-width:56ch}
+  .nona-texto p + p{margin-top:14px}
+  .nona-texto strong{color:var(--dourado-claro)}
+  .nona-pontos{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .nona-pontos li{
+    display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:var(--creme);
+    border:1px solid rgba(228,201,140,.5);border-radius:999px;padding:8px 15px;
+  }
+  .nona-pontos svg{color:var(--dourado-claro);flex:none}
+
+  /* ---------- oferta ---------- */
+  .oferta-intro{text-align:center}
+  .oferta-foto{max-width:300px;margin:30px auto 0;background:#fff;border:1px solid var(--linha);border-radius:22px;padding:14px;box-shadow:0 22px 44px rgba(30,61,43,.14)}
+  .oferta-foto img{height:350px;object-fit:contain}
+  .planos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:46px auto 0;max-width:900px;align-items:stretch}
+  .plano{
+    background:var(--branco);border:1.5px solid var(--linha);border-radius:24px;padding:34px 30px;
+    display:flex;flex-direction:column;position:relative;
+  }
+  .plano.destaque{background:linear-gradient(180deg,#26503A,var(--verde) 55%,var(--verde-escuro));color:var(--creme);border-color:var(--verde);box-shadow:0 30px 56px rgba(20,43,30,.32)}
+  .plano .selo{
+    position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;
+    background:linear-gradient(180deg,var(--dourado-claro),var(--dourado));color:var(--verde-escuro);
+    font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+    padding:7px 18px;border-radius:999px;box-shadow:0 8px 18px rgba(198,161,91,.45);
+  }
+  .plano .plano-nome{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--vermelho);text-align:center}
+  .plano.destaque .plano-nome{color:var(--dourado-claro)}
+  .plano h3{font-size:29px;font-weight:600;margin:8px 0 6px;text-align:center}
+  .plano .plano-desc{color:var(--tinta-suave);font-size:16px;text-align:center}
+  .plano.destaque .plano-desc{color:#CBD8C6}
+  .plano .valor{font-family:"Besley",serif;font-size:52px;font-weight:700;line-height:1;margin:24px 0 4px;color:var(--verde);text-align:center}
+  .plano.destaque .valor{color:var(--creme)}
+  .plano .valor small{font-size:20px;font-weight:600}
+  .plano .pagamento{font-size:14.5px;color:var(--tinta-suave);margin-bottom:22px;text-align:center}
+  .plano.destaque .pagamento{color:#CBD8C6}
+  .plano ul{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:11px;font-size:16px}
+  .plano li{display:flex;gap:11px;align-items:flex-start}
+  .plano li svg{flex:none;margin-top:3px;color:var(--verde)}
+  .plano.destaque li svg{color:var(--dourado-claro)}
+  .plano li.nao{color:#9AA08F}
+  .plano li.nao svg{color:#C4BBA3}
+  .plano .btn{margin-top:auto;width:100%;font-size:14.5px;padding:15px 18px}
+  .plano:not(.destaque) .btn{
+    background:transparent;color:var(--verde);border:2px solid var(--verde);box-shadow:none;
+  }
+  .tabela-caixa{margin:34px auto 0;max-width:900px;background:var(--branco);border:1px solid var(--linha);border-radius:22px;overflow:hidden;box-shadow:0 18px 38px rgba(30,61,43,.08)}
+  table{width:100%;border-collapse:collapse;font-size:15.5px}
+  caption{text-align:center;font-family:"Besley",serif;font-size:22px;font-weight:600;padding:24px 20px 8px;color:var(--verde)}
+  th,td{padding:13px 20px;text-align:left;border-top:1px solid var(--linha);vertical-align:top}
+  thead th{border-top:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave)}
+  thead th.completa{color:var(--vermelho)}
+  td.completa{font-weight:700;color:var(--verde);background:#F6F1E2}
+  td .sim{color:var(--verde);font-weight:700}
+  td .nao{color:#9AA08F}
+  .checkout-box{
+    margin:30px auto 0;max-width:900px;border:2px dashed var(--dourado);background:#FBF1DA;border-radius:20px;
+    padding:26px 30px;display:flex;gap:18px;align-items:flex-start;scroll-margin-top:76px;
+  }
+  .checkout-box svg{flex:none;color:#9A741F;margin-top:3px}
+  .checkout-box h3{font-size:21px;font-weight:600;margin-bottom:6px;color:var(--verde)}
+  .checkout-box p{color:#6B5518;font-size:15.5px;max-width:74ch}
+  .checkout-box code{background:#F3E3BC;border-radius:6px;padding:1px 7px;font-size:14px}
+
+  /* ---------- garantia ---------- */
+  .garantia{background:var(--branco);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);text-align:center}
+  .garantia-grid{display:grid;grid-template-columns:1fr;gap:8px;justify-items:center;max-width:760px;margin:0 auto}
+  .selo-garantia{width:168px;height:168px}
+  .garantia h2{max-width:26ch}
+  .garantia p{color:var(--tinta-suave);font-size:17.5px;max-width:62ch;margin:0 auto}
+  .garantia p + p{margin-top:14px}
+  .garantia-chips{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .garantia-chips li{
+    display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:var(--verde);
+    background:var(--creme);border:1px solid var(--linha);border-radius:999px;padding:9px 16px;
+  }
+  .garantia-chips svg{color:var(--vermelho);flex:none}
+
+  /* ---------- FAQ ---------- */
+  .faq-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:52px;align-items:start;max-width:960px;margin:38px auto 0}
+  .faq-lista{border-top:1px solid var(--linha)}
+  details{border-bottom:1px solid var(--linha)}
+  summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:13px;
+    padding:17px 2px;font-family:"Besley",serif;font-size:19px;font-weight:600;color:var(--verde);min-height:60px;
+  }
+  summary::-webkit-details-marker{display:none}
+  .faq-icone{
+    flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;
+    background:var(--creme-2);color:var(--vermelho);
+  }
+  summary .mais-icone{
+    flex:none;margin-left:auto;width:34px;height:34px;border:1.5px solid var(--dourado);border-radius:50%;
+    display:grid;place-items:center;color:var(--vermelho);transition:transform .2s ease;
+  }
+  details[open] summary .mais-icone{transform:rotate(45deg)}
+  details .resposta{padding:0 10px 22px 55px;color:var(--tinta-suave);font-size:16.5px;max-width:68ch}
+  .faq-foto{position:sticky;top:76px}
+  .faq-foto img{aspect-ratio:4/5;object-position:center top;border-radius:24px;border:1px solid var(--linha);background:#fff}
+  .faq-foto figcaption{margin-top:12px;font-size:14.5px;color:var(--tinta-suave);text-align:center;display:flex;align-items:center;justify-content:center;gap:8px}
+  .faq-foto figcaption svg{color:var(--vermelho);flex:none}
+
+  /* ---------- final ---------- */
+  .final{background:linear-gradient(180deg,var(--verde),var(--verde-escuro));color:var(--creme);text-align:center;padding:72px 0 80px}
+  .final-icone{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 18px;border-radius:50%;border:1.5px solid rgba(228,201,140,.6);color:var(--dourado-claro)}
+  .final h2{color:var(--creme);max-width:24ch}
+  .final h2 em{color:var(--dourado-claro)}
+  .final p{color:#CBD8C6;font-size:17.5px;max-width:58ch;margin:0 auto}
+  .final .preco-final{font-family:"Besley",serif;font-size:24px;color:var(--creme);margin:26px auto 6px}
+  .final .preco-final strong{font-size:40px;color:var(--dourado-claro)}
+  .final .btn{
+    width:min(520px,100%);
+    background:linear-gradient(180deg,var(--dourado-claro),var(--dourado));
+    color:var(--verde-escuro);box-shadow:0 14px 30px rgba(198,161,91,.38);
+  }
+  .final .garantia-mini{color:#CBD8C6}
+  .final .garantia-mini svg{color:var(--dourado-claro)}
+  .final .aviso-checkout{background:rgba(251,241,218,.10);color:#F0DCAE;border-color:rgba(198,161,91,.65)}
+  .final .aviso-checkout strong{color:var(--dourado-claro)}
+  footer.rodape{background:var(--verde-escuro);color:#8FA48A;border-top:1px solid rgba(250,246,238,.14);font-size:14px}
+  footer.rodape .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:26px}
+  footer.rodape .marca{display:inline-flex;align-items:center;gap:9px;font-family:"Besley",serif;color:var(--creme);font-size:16px}
+  footer.rodape .marca svg{color:var(--dourado-claro)}
+  footer.rodape .marca span{color:var(--dourado-claro);font-style:italic}
+
+  /* ---------- fotos ---------- */
+  figure.foto{margin:0}
+  figure.foto img{display:block;width:100%;height:100%;object-fit:cover}
+  .hero-foto{position:relative;width:min(440px,100%)}
+  .hero-foto img{
+    aspect-ratio:4/4.7;object-position:center 24%;
+    border:6px solid var(--branco);border-radius:26px;
+    box-shadow:0 34px 60px rgba(0,0,0,.38);
+  }
+  .dor-foto{margin:34px auto 0;max-width:920px}
+  .dor-foto img{aspect-ratio:16/8;object-position:center 34%;border-radius:22px;box-shadow:0 22px 44px rgba(30,61,43,.16)}
+  .previa-foto{margin:26px auto 0;max-width:920px}
+  .previa-foto img{aspect-ratio:16/7;object-position:center 38%;border-radius:22px;border:1px solid rgba(250,246,238,.25)}
+  .final-foto{max-width:880px;margin:0 auto 40px}
+  .final-foto img{aspect-ratio:16/8;object-position:center 36%;border-radius:24px;border:1px solid rgba(250,246,238,.25)}
+
+  /* sticky mobile CTA */
+  .sticky-cta{display:none}
+  @media(max-width:760px){
+    .sticky-cta{
+      display:none;align-items:center;gap:14px;position:fixed;left:0;right:0;bottom:0;z-index:50;
+      background:rgba(250,246,238,.97);backdrop-filter:blur(8px);
+      border-top:1px solid var(--linha);padding:10px 16px;
+      padding-bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    }
+    .sticky-cta .sc-preco{line-height:1.15}
+    .sticky-cta .sc-preco strong{font-family:"Besley",serif;font-size:22px;color:var(--verde);display:block}
+    .sticky-cta .sc-preco span{font-size:12px;color:var(--tinta-suave)}
+    .sticky-cta.visivel{display:flex}
+    .sticky-cta .btn{flex:1;min-height:52px;padding:12px 14px;font-size:14.5px;white-space:nowrap}
+    body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+
+  @media(max-width:920px){
+    .faixa .wrap{grid-template-columns:1fr 1fr;gap:26px 14px}
+    .painel{grid-template-columns:1fr;gap:24px;padding:28px 24px}
+    .amostra{grid-template-columns:1fr}
+    .bonus-lista{grid-template-columns:1fr}
+    .nona-grid{grid-template-columns:1fr;gap:34px;justify-items:center}
+    .nona-foto{width:min(360px,100%)}
+    .nona-texto{text-align:center}
+    .nona-texto .eyebrow{justify-content:center}
+    .nona-texto .eyebrow::after{display:block}
+    .nona-texto h2{text-align:center;margin-left:auto}
+    .nona-texto p{margin-left:auto;margin-right:auto}
+    .nona-pontos{justify-content:center}
+    .planos{display:flex;flex-direction:column}
+    .plano.destaque{order:-1}
+    .faq-grid{grid-template-columns:1fr;gap:34px}
+    .faq-foto{position:static;max-width:340px;margin:0 auto;width:100%}
+  }
+  @media(max-width:640px){
+    section{padding:52px 0}
+    .promo-inner{font-size:12.5px;padding:7px 10px;gap:3px 12px}
+    .hero{padding:36px 0 52px}
+    .hero .sub{font-size:17px}
+    .chip{padding:8px 11px;font-size:12.5px}
+    .chip.c1{top:12px;left:12px}
+    .chip.c2{bottom:12px;right:12px}
+    .abas{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .aba{padding:10px 10px;font-size:14px;line-height:1.3}
+    .dor-virada{flex-direction:column;gap:12px;padding:24px}
+    .dor-foto img,.previa-foto img,.final-foto img{aspect-ratio:4/3}
+    .oferta-foto img{height:320px}
+    .plano{padding:32px 24px}
+    th,td{padding:11px 12px;font-size:13.5px}
+    caption{padding:20px 12px 6px;font-size:20px}
+    .checkout-box{flex-direction:column;gap:12px;padding:24px}
+    details .resposta{padding-left:2px}
+    summary{font-size:17.5px}
+    .btn{width:100%}
+    .sticky-cta .btn{width:auto}
+    footer.rodape .wrap{justify-content:center;text-align:center}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+    .btn{animation:none}
+    .btn::after{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="promo-bar">
+  <div class="promo-inner">
+    <span class="promo-dias"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 17 9h-2.6L19 15H5l4.6-6H7z"/><path d="M12 15v6.5"/></svg><span id="dias-natal">Falta apenas <strong>… dias</strong> para o Natal</span></span>
+    <span class="promo-timer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>A promoção termina em <time id="timer-promo" datetime="PT20M">20:00</time></span>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Ceia de Natal da Nona Lucinda</span>
+      <h1>A ceia inteira, sem erro, <em>sem passar o dia na cozinha.</em></h1>
+    </div>
+
+    <figure class="foto hero-foto">
+      <img src="assets/Ceia-de-Natal-da-Nona-Lucinda.jpg" alt="Nona Lucinda segurando o livro Ceia de Natal da Nona Lucinda na cozinha decorada para o Natal" width="800" height="1422" fetchpriority="high">
+      <div class="chip c1">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A61E2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>
+        <span>167 páginas<small>na Edição Completa</small></span>
+      </div>
+      <div class="chip c2">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A61E2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        <span>4 bônus<small>só na Completa</small></span>
+      </div>
+    </figure>
+
+    <div>
+      <p class="sub"><strong>100 receitas tradicionais de ceia em 4 volumes</strong> — da entrada à sobremesa, com medidas certinhas em gramas e xícara, tempo, rendimento e o que dá para adiantar. Para você montar a mesa da família sem adivinhar nada.</p>
+
+      <div class="cta-row">
+        <a class="btn" href="#checkout">
+          Quero a ceia completa
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="garantia-mini">
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Garantia de 7 dias</span>
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/></svg>Produto digital em PDF</span>
+        <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.4 3.4-5 6.5-5s5.5 1.6 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 15.4c1.5.7 2.6 2.2 3 4.6"/></svg>Cardápios para 4, 8 e 12 pessoas</span>
+      </div>
+
+      <p class="aviso-checkout"><strong>Checkout ainda não ligado:</strong> os botões de compra levam a <strong>#checkout</strong> até o link da Kiwify/Cakto ser conectado nesta página.</p>
+    </div>
+  </div>
+</header>
+
+<div class="faixa">
+  <div class="wrap">
+    <div class="item"><span class="item-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 17 4l3 3L7 20H4z"/><path d="m13 8 2 2M10 11l2 2M7 14l2 2"/></svg></span><strong>Medidas certinhas</strong><span>Ingredientes em gramas e em xícara, sem “um punhado”.</span></div>
+    <div class="item"><span class="item-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><strong>Tempo e rendimento</strong><span>Você sabe quanto demora e para quantos rende.</span></div>
+    <div class="item"><span class="item-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9 15.5 2 2 4-4"/></svg></span><strong>O que dá para adiantar</strong><span>Cada receita diz o que preparar na véspera.</span></div>
+    <div class="item"><span class="item-icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span><strong>Dica da Nona</strong><span>O truque de quem já fez a ceia muitas vezes.</span></div>
+  </div>
+</div>
+
+<!-- ================= DOR ================= -->
+<section class="dor">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--dourado-claro)">O problema de todo ano</span>
+    <h2>Todo ano a mesma correria, <em>e a ceia sempre por sua conta?</em></h2>
+    <p class="lead">Não é falta de capricho. É que ninguém te entrega a ceia como um plano: o que fazer, quanto comprar, em que ordem preparar. Aí o dia 24 vira improviso.</p>
+
+    <div class="dor-lista">
+      <div class="dor-item">
+        <div class="num"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14l-1.6 10.5H6.6z"/><path d="m8.5 9 3-5.5M15.5 9l-3-5.5M9.5 13v3.5M14.5 13v3.5"/></svg></div>
+        <h3>Quanto comprar?</h3>
+        <p>Para 4, para 8, para 12 pessoas a conta muda — e errar para menos é o medo, errar para mais é o desperdício que pesa no bolso.</p>
+      </div>
+      <div class="dor-item">
+        <div class="num"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s5 4.6 5 9.2A5 5 0 0 1 7 12.2c0-2 1-3.6 2-5.2.5 1.5 1.5 2.6 3 3.2C11 7.7 11 5.2 12 3z"/></svg></div>
+        <h3>E se a ave ressecar?</h3>
+        <p>Peru, chester, pernil: o prato principal é o que todo mundo espera. Ponto errado e a ceia inteira fica marcada pelo erro.</p>
+      </div>
+      <div class="dor-item">
+        <div class="num"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>O dia inteiro na cozinha</h3>
+        <p>Sem ordem de preparo, tudo fica para a última hora: forno disputado, salpicão atrasado e você sem sentar à mesa com a família.</p>
+      </div>
+      <div class="dor-item">
+        <div class="num"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg></div>
+        <h3>A conta do mercado</h3>
+        <p>Comprar sem lista fechada é comprar duas vezes: falta um ingrediente, sobra outro, e o dia 25 vira geladeira cheia sem destino.</p>
+      </div>
+    </div>
+
+    <div class="dor-virada">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>
+      <p>A Nona Lucinda resolve do jeito antigo: <strong>receita com medida, cardápio montado e ordem de preparo</strong>. Na Edição Completa, você recebe ainda <strong>6 cardápios prontos</strong> — para 4, 8 e 12 pessoas, em versão econômica e farta — com lista de compras e o cronograma do dia 24.</p>
+    </div>
+
+    <figure class="foto dor-foto">
+      <img src="assets/Ceia-de-Natal-em-fam_lia.jpg" alt="Nona Lucinda servindo o assado para a família reunida à mesa de Natal" width="1152" height="1152" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- ================= PRÉVIA ================= -->
+<section id="receitas">
+  <div class="wrap">
+    <span class="eyebrow">Prévia das receitas</span>
+    <h2>100 receitas em 4 volumes: da entrada à sobremesa, <em>com medidas certinhas.</em></h2>
+    <p class="lead">São 25 receitas por volume, todas tradicionais de ceia brasileira. Toque em um volume para ver o que tem dentro.</p>
+
+    <div class="abas" role="tablist" aria-label="Volumes do e-book">
+      <button class="aba" role="tab" id="aba-1" aria-controls="painel-1" aria-selected="true"><span class="n">1</span>Para Abrir o Apetite</button>
+      <button class="aba" role="tab" id="aba-2" aria-controls="painel-2" aria-selected="false" tabindex="-1"><span class="n">2</span>O Prato que Junta a Família</button>
+      <button class="aba" role="tab" id="aba-3" aria-controls="painel-3" aria-selected="false" tabindex="-1"><span class="n">3</span>Os que Todo Mundo Repete</button>
+      <button class="aba" role="tab" id="aba-4" aria-controls="painel-4" aria-selected="false" tabindex="-1"><span class="n">4</span>Final Doce da Nona</button>
+    </div>
+
+    <div class="painel" role="tabpanel" id="painel-1" aria-labelledby="aba-1">
+      <div>
+        <div class="vol-rotulo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10.5 11.5 4.5 20 4c0 8.5-6 15-15 15z"/><path d="M5 19c2.8-5.8 6.8-9.8 11.5-11.8"/></svg>Volume 1 · Receitas 1 a 25</div>
+        <h3>Para Abrir o Apetite</h3>
+        <p class="vol-desc">Entradas e petiscos para a mesa já estar bonita quando a família chega — patês, cestinhas, tábuas de frios e salgadinhos de festa.</p>
+        <div class="vol-meta"><span>25 receitas</span><span>Entradas e petiscos</span></div>
+      </div>
+      <ul class="receitas">
+        <li><span class="rnum">8</span>Árvore de frios com queijos e salame</li>
+        <li><span class="rnum">9</span>Tábua de frios da Nona</li>
+        <li><span class="rnum">17</span>Torta fria de frango</li>
+        <li><span class="rnum">20</span>Canapé de gorgonzola com mel</li>
+        <li><span class="rnum">22</span>Mix de castanhas temperadas</li>
+        <li><span class="rnum">24</span>Dadinho de tapioca com geleia de pimenta</li>
+        <li class="mais"><span class="rnum">+</span>e mais 19 entradas no volume</li>
+      </ul>
+    </div>
+
+    <div class="painel" role="tabpanel" id="painel-2" aria-labelledby="aba-2" hidden>
+      <div>
+        <div class="vol-rotulo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13.5A4 4 0 1 1 8 5.7 5.2 5.2 0 0 1 12 4a5.2 5.2 0 0 1 4 1.7A4 4 0 1 1 17 13.5V20H7z"/><path d="M7 16.5h10"/></svg>Volume 2 · Receitas 26 a 50</div>
+        <h3>O Prato que Junta a Família</h3>
+        <p class="vol-desc">Os pratos principais da ceia: aves assadas sem ressecar, pernil, tender, bacalhau e as massas que seguram a mesa inteira.</p>
+        <div class="vol-meta"><span>25 receitas</span><span>Pratos principais</span></div>
+      </div>
+      <ul class="receitas">
+        <li><span class="rnum">26</span>Pernil assado com alecrim e alho</li>
+        <li><span class="rnum">27</span>Peru de Natal assado com manteiga de ervas</li>
+        <li><span class="rnum">29</span>Tender com calda de abacaxi</li>
+        <li><span class="rnum">34</span>Bacalhoada com batatas e ovos</li>
+        <li><span class="rnum">38</span>Camarão na moranga</li>
+        <li><span class="rnum">39</span>Lasanha de presunto e queijo</li>
+        <li class="mais"><span class="rnum">+</span>e mais 19 pratos principais no volume</li>
+      </ul>
+    </div>
+
+    <div class="painel" role="tabpanel" id="painel-3" aria-labelledby="aba-3" hidden>
+      <div>
+        <div class="vol-rotulo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5h16a8 8 0 0 1-16 0z"/><path d="M8 9c.8-1.8 2.4-1.8 3.2 0M13 9c.8-1.8 2.4-1.8 3.2 0"/></svg>Volume 3 · Receitas 51 a 75</div>
+        <h3>Os que Todo Mundo Repete</h3>
+        <p class="vol-desc">Acompanhamentos que somem da travessa: salpicão, farofas, arroz natalino, batatas e saladas para equilibrar a mesa.</p>
+        <div class="vol-meta"><span>25 receitas</span><span>Acompanhamentos</span></div>
+      </div>
+      <ul class="receitas">
+        <li><span class="rnum">51</span>Salpicão de frango</li>
+        <li><span class="rnum">55</span>Arroz natalino com passas e castanhas</li>
+        <li><span class="rnum">60</span>Farofa crocante de Natal</li>
+        <li><span class="rnum">62</span>Batata gratinada</li>
+        <li><span class="rnum">70</span>Salada de folhas com manga</li>
+        <li><span class="rnum">74</span>Pão caseiro da Nona</li>
+        <li class="mais"><span class="rnum">+</span>e mais 19 acompanhamentos no volume</li>
+      </ul>
+    </div>
+
+    <div class="painel" role="tabpanel" id="painel-4" aria-labelledby="aba-4" hidden>
+      <div>
+        <div class="vol-rotulo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5.5 21v-6h13v6"/><path d="M5.5 15c2.2 1.6 4.3 1.6 6.5 0s4.3-1.6 6.5 0M12 11.5V9"/><path d="M12 5.2c.9 1.1.9 2.2 0 3.3-.9-1.1-.9-2.2 0-3.3z"/></svg>Volume 4 · Receitas 76 a 100</div>
+        <h3>Final Doce da Nona</h3>
+        <p class="vol-desc">Sobremesas de ceia de verdade: pavês, pudim, rabanada, manjar e o tronco de Natal para fechar a noite.</p>
+        <div class="vol-meta"><span>25 receitas</span><span>Sobremesas</span></div>
+      </div>
+      <ul class="receitas">
+        <li><span class="rnum">76</span>Pavê de chocolate</li>
+        <li><span class="rnum">79</span>Pudim de leite condensado</li>
+        <li><span class="rnum">81</span>Rabanada tradicional</li>
+        <li><span class="rnum">83</span>Manjar de coco com calda de ameixa</li>
+        <li><span class="rnum">92</span>Bombom de travessa</li>
+        <li><span class="rnum">100</span>Tronco de Natal</li>
+        <li class="mais"><span class="rnum">+</span>e mais 19 sobremesas no volume</li>
+      </ul>
+    </div>
+
+    <figure class="foto previa-foto">
+      <img src="assets/Vov_-prepara-assado-natalino-reluzente.jpg" alt="Nona Lucinda tirando o assado dourado do forno" width="1280" height="853" loading="lazy">
+    </figure>
+
+    <div class="amostra">
+      <article class="cartao-receita">
+        <div class="rotulo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>Um exemplo de dentro do livro · Receita 27</div>
+        <h3>Peru de Natal assado com manteiga de ervas</h3>
+        <div class="meta">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tempo total: 220 min</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.4 3.4-5 6.5-5s5.5 1.6 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 15.4c1.5.7 2.6 2.2 3 4.6"/></svg>Rendimento: 12 porções</span>
+        </div>
+        <blockquote>
+          “O peru não pode ter pressa. Forno baixo e tempo de sobra deixam a carne macia e a pele dourada, sem ressecar.”
+          <footer>Dica da Nona · Receita 27</footer>
+        </blockquote>
+      </article>
+
+      <div class="anatomia">
+        <h3>Toda receita vem <em>completa assim:</em></h3>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Tempo e rendimento</strong> logo no topo da página</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Ingredientes em gramas e xícara</strong>, para medir do seu jeito</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Passo a passo numerado</strong>, sem pular etapa</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>O que dá para adiantar</strong> na véspera</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Dica da Nona</strong> para não errar no ponto</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BÔNUS ================= -->
+<section class="bonus">
+  <div class="wrap">
+    <span class="eyebrow">Só na Edição Completa</span>
+    <h2>Os 4 bônus que <em>tiram o trabalho das suas costas</em></h2>
+    <p class="lead">Além das 100 receitas e dos 6 cardápios prontos, a Completa traz quatro bônus feitos para a ceia andar sozinha — do mercado ao dia 25.</p>
+
+    <div class="bonus-lista">
+      <article class="bonus-item">
+        <span class="tag">Bônus 1</span>
+        <span class="bonus-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg></span><div class="bnum">01</div>
+        <h3>Cardápio pronto com lista fechada</h3>
+        <p>Um cardápio fechado para 8 pessoas, pronto para seguir do começo ao fim: lista de compras com as quantidades já calculadas e a ordem de preparo, sem você decidir nada.</p>
+      </article>
+      <article class="bonus-item">
+        <span class="tag">Bônus 2</span>
+        <span class="bonus-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20.5 3.5v5h-5"/></svg></span><div class="bnum">02</div>
+        <h3>Dia 25 sem Desperdício</h3>
+        <p>10 receitas que transformam as sobras da ceia em almoço de Natal de verdade. Cada uma rende de 4 a 6 porções — nada vai para o lixo.</p>
+      </article>
+      <article class="bonus-item">
+        <span class="tag">Bônus 3</span>
+        <span class="bonus-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3h7M9.5 3v3H7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2.5V3"/><path d="M9 13.5h6"/></svg></span><div class="bnum">03</div>
+        <h3>Temperos da Nona Lucinda</h3>
+        <p>10 temperos caseiros com ingredientes de mercado: medidas, preparo, como guardar e em quais receitas da ceia cada um combina.</p>
+      </article>
+      <article class="bonus-item">
+        <span class="tag">Bônus 4</span>
+        <span class="bonus-icone"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5a3 3 0 1 0-3-3.2M2.5 12.5H16a3 3 0 1 1-3 3.2M3 17h6"/></svg></span><div class="bnum">04</div>
+        <h3>Natal na Air Fryer</h3>
+        <p>10 adaptações de pratos da ceia para a air fryer, com tempos e temperaturas para uma cesta comum — para liberar o forno no dia 24.</p>
+      </article>
+    </div>
+
+    <p class="bonus-nota">E tem mais na Completa: <strong>6 cardápios prontos para 4, 8 e 12 pessoas</strong> (versão econômica e farta de cada tamanho), cada um com lista de compras, mais o <strong>cronograma do dia 24</strong> para você saber o que fazer em cada hora.</p>
+  </div>
+</section>
+
+<!-- ================= QUEM É A NONA ================= -->
+<section class="nona-sec">
+  <div class="wrap nona-grid">
+    <figure class="foto nona-foto">
+      <img src="assets/Retrato_S_nior_com_Avental_Verde__1_-Photoroom.jpg" alt="Retrato da Nona Lucinda de avental verde, de braços cruzados" width="800" height="965" loading="lazy">
+    </figure>
+    <div class="nona-texto">
+      <span class="eyebrow">Quem é a Nona Lucinda</span>
+      <h2>A ceia do jeito de quem <em>já fez muitas vezes</em></h2>
+      <p>É a voz por trás das receitas: <strong>medida certinha, ordem de preparo e nada de improviso</strong> no dia 24. Cada página traz o tempo, o rendimento, o que dá para adiantar na véspera e a dica da Nona para não errar no ponto.</p>
+      <p>Do jeito antigo, como a ceia sempre foi feita em casa — só que agora escrito, calculado e montado em cardápios prontos para a sua família.</p>
+      <ul class="nona-pontos">
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 17 4l3 3L7 20H4z"/><path d="m13 8 2 2M10 11l2 2M7 14l2 2"/></svg>Medidas certinhas</li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>Ordem de preparo</li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/><path d="m9 15.5 2 2 4-4"/></svg>Cardápios prontos</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EDIÇÕES ================= -->
+<section id="edicoes">
+  <div class="wrap">
+    <div class="oferta-intro">
+      <div>
+        <span class="eyebrow">Escolha sua edição</span>
+        <h2>Escolha sua ceia: a Completa sai por R$ 19,90, <em>menos de R$ 0,20 por receita.</em></h2>
+        <p class="lead">Pagamento único, sem mensalidade. As duas edições são em PDF, com garantia de 7 dias.</p>
+      </div>
+      <figure class="foto oferta-foto">
+        <img src="assets/Mockup-da-Ceia-de-Natal-da-Nona-Lucinda.jpg" alt="Livro Ceia de Natal da Nona Lucinda, Edição Completa, com 100 receitas em 4 volumes" width="720" height="1080" loading="lazy">
+      </figure>
+    </div>
+
+    <div class="planos">
+      <article class="plano">
+        <div class="plano-nome">Edição Básica</div>
+        <h3>Para começar</h3>
+        <p class="plano-desc">50 receitas selecionadas dos 4 volumes — as de menor tempo ativo de preparo.</p>
+        <div class="valor"><small>R$</small> 12,90</div>
+        <p class="pagamento">Pagamento único · PDF de 58 páginas</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>50 receitas dos 4 volumes</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Medidas em gramas e xícara, tempo e rendimento</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Dica da Nona em cada receita</li>
+          <li class="nao"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Cardápios prontos e cronograma do dia 24</li>
+          <li class="nao"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Os 4 bônus da Completa</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Garantia de 7 dias</li>
+        </ul>
+        <a class="btn verde" href="#checkout">Quero a Básica por R$ 12,90</a>
+      </article>
+
+      <article class="plano destaque">
+        <span class="selo">A ceia inteira</span>
+        <div class="plano-nome">Edição Completa</div>
+        <h3>Sem faltar nada</h3>
+        <p class="plano-desc">As 100 receitas, os cardápios prontos e os 4 bônus. É a edição para não pensar em mais nada.</p>
+        <div class="valor"><small>R$</small> 19,90</div>
+        <p class="pagamento">Pagamento único · PDF de 167 páginas · menos de R$ 0,20 por receita</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>100 receitas</strong> nos 4 volumes completos</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>6 cardápios prontos</strong> para 4, 8 e 12 pessoas, com lista de compras</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Cronograma do dia 24</strong>, hora a hora</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><strong>Os 4 bônus:</strong> cardápio com lista fechada, Dia 25 sem Desperdício, Temperos da Nona e Natal na Air Fryer</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Índice clicável e uma receita por página</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Garantia de 7 dias</li>
+        </ul>
+        <a class="btn" href="#checkout">Quero a Completa por R$ 19,90</a>
+      </article>
+    </div>
+
+    <div class="tabela-caixa">
+      <table>
+        <caption>Básico × Completa, lado a lado</caption>
+        <thead>
+          <tr><th scope="col">O que vem</th><th scope="col">Básica · R$ 12,90</th><th scope="col" class="completa">Completa · R$ 19,90</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Receitas de ceia</td><td>50 receitas</td><td class="completa">100 receitas</td></tr>
+          <tr><td>Volumes</td><td>Seleção dos 4 volumes</td><td class="completa">4 volumes completos, 25 receitas cada</td></tr>
+          <tr><td>Páginas do PDF</td><td>58 páginas</td><td class="completa">167 páginas, índice clicável</td></tr>
+          <tr><td>Cardápios prontos (4, 8 e 12 pessoas)</td><td><span class="nao">Não inclui</span></td><td class="completa"><span class="sim">6 cardápios</span> com lista de compras</td></tr>
+          <tr><td>Cronograma do dia 24</td><td><span class="nao">Não inclui</span></td><td class="completa"><span class="sim">Inclui</span></td></tr>
+          <tr><td>Os 4 bônus</td><td><span class="nao">Não inclui</span></td><td class="completa"><span class="sim">Inclui os 4</span></td></tr>
+          <tr><td>Garantia de 7 dias</td><td><span class="sim">Inclui</span></td><td class="completa"><span class="sim">Inclui</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="checkout-box" id="checkout">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21.5 7H6"/></svg>
+      <div>
+        <h3>Checkout ainda não ligado</h3>
+        <p>Este é o espaço do botão de compra. Todos os botões desta página apontam para <code>href="#checkout"</code> — quando o produto estiver cadastrado, o link de checkout da <strong>Kiwify</strong> ou da <strong>Cakto</strong> entra aqui e nos botões. Nenhuma compra é feita nesta página por enquanto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GARANTIA ================= -->
+<section class="garantia">
+  <div class="wrap garantia-grid">
+    <svg class="selo-garantia" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <circle cx="100" cy="100" r="92" stroke="#A61E2B" stroke-width="2"/>
+      <circle cx="100" cy="100" r="80" stroke="#C6A15B" stroke-width="1.4" stroke-dasharray="2 6"/>
+      <path d="M100 34l5 12.4 13.3 1.6-9.9 9 2.8 13L100 63.6 88.8 70l2.8-13-9.9-9L95 46.4z" fill="#A61E2B"/>
+      <text x="100" y="112" text-anchor="middle" font-family="Besley,Georgia,serif" font-size="44" font-weight="700" fill="#1E3D2B">7 dias</text>
+      <text x="100" y="138" text-anchor="middle" font-family="Archivo,sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#A61E2B">DE GARANTIA</text>
+      <path d="M64 152h72" stroke="#C6A15B" stroke-width="1.5"/>
+      <text x="100" y="172" text-anchor="middle" font-family="Archivo,sans-serif" font-size="12" fill="#5A6353">reembolso de 100%</text>
+    </svg>
+    <div>
+      <span class="eyebrow" style="color:var(--dourado-claro)">Sem risco para você</span>
+      <h2>7 dias para testar. <em>Se não gostar, devolvemos 100%.</em></h2>
+      <p>Você tem 7 dias a partir da compra para abrir o material, folhear os volumes e montar o cardápio da sua ceia. Se achar que não é para você, é só pedir o reembolso pelo canal indicado na compra.</p>
+      <p>Sem pergunta difícil, sem letra miúda: devolvemos 100% do valor, na Básica ou na Completa.</p>
+      <ul class="garantia-chips">
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>PDF no celular ou no computador</li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3.5h10V8M7 17H4.5V8h15v9H17"/><path d="M7 14h10v6.5H7z"/></svg>Imprima se preferir</li>
+        <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Reembolso de 100%</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <div class="wrap">
+    <span class="eyebrow">Perguntas frequentes</span>
+    <h2>Antes de montar <em>a sua ceia</em></h2>
+
+    <div class="faq-grid">
+    <div class="faq-lista">
+      <details>
+        <summary><span class="faq-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>Como eu recebo o material?<span class="mais-icone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="resposta">É um produto digital em PDF. Depois da confirmação do pagamento no checkout, você recebe o acesso ao arquivo para ler no celular ou no computador — e imprimir as receitas que for usar, se preferir papel na bancada.</p>
+      </details>
+      <details>
+        <summary><span class="faq-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>Qual é a diferença entre a Básica e a Completa?<span class="mais-icone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="resposta">A Básica (R$ 12,90) traz 50 receitas selecionadas dos 4 volumes, as de menor tempo ativo de preparo. A Completa (R$ 19,90) traz as 100 receitas, os 6 cardápios prontos para 4, 8 e 12 pessoas com lista de compras, o cronograma do dia 24 e os 4 bônus.</p>
+      </details>
+      <details>
+        <summary><span class="faq-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.4 3.4-5 6.5-5s5.5 1.6 6.5 5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 15.4c1.5.7 2.6 2.2 3 4.6"/></svg></span>Serve para quantas pessoas?<span class="mais-icone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="resposta">Cada receita indica o rendimento em porções, para você ajustar as quantidades. Na Completa, os cardápios prontos já vêm calculados para 4, 8 e 12 pessoas, em versão econômica e farta, com a lista de compras fechada de cada um.</p>
+      </details>
+      <details>
+        <summary><span class="faq-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 13.5A4 4 0 1 1 8 5.7 5.2 5.2 0 0 1 12 4a5.2 5.2 0 0 1 4 1.7A4 4 0 1 1 17 13.5V20H7z"/><path d="M7 16.5h10"/></svg></span>Sou iniciante na cozinha. Consigo fazer?<span class="mais-icone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="resposta">As receitas foram escritas para não deixar dúvida: ingredientes em gramas e em xícara, tempo total, rendimento, passo a passo numerado, o que dá para adiantar na véspera e a dica da Nona em cada uma.</p>
+      </details>
+      <details>
+        <summary><span class="faq-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 13H5z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></svg></span>Preciso de ingredientes difíceis de achar?<span class="mais-icone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="resposta">São receitas tradicionais de ceia brasileira, com ingredientes de mercado. Até os temperos do bônus são feitos em casa com o que se encontra em qualquer supermercado.</p>
+      </details>
+      <details>
+        <summary><span class="faq-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>E se eu não gostar?<span class="mais-icone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="resposta">Você tem 7 dias de garantia a partir da compra. Se o material não for para você, peça o reembolso pelo canal indicado na compra e devolvemos 100% do valor.</p>
+      </details>
+      <details>
+        <summary><span class="faq-icone"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10.5h18M7 15.5h4"/></svg></span>O pagamento é único mesmo?<span class="mais-icone"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+        <p class="resposta">Sim. R$ 12,90 na Básica ou R$ 19,90 na Completa, uma vez só, sem mensalidade. Os meios de pagamento disponíveis aparecem no checkout, quando ele estiver ligado nesta página.</p>
+      </details>
+    </div>
+    <figure class="foto faq-foto">
+      <img src="assets/Chef-S_nior-com-Colher-e-Celular.jpg" alt="Nona Lucinda segurando uma colher de pau e o celular" width="800" height="927" loading="lazy">
+      <figcaption><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Leia no celular ou imprima as receitas que for usar.</figcaption>
+    </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA FINAL ================= -->
+<section class="final">
+  <div class="wrap">
+    <figure class="foto final-foto">
+      <img src="assets/Ceia-Festiva-com-Sorriso-Acolhedor.jpg" alt="Nona Lucinda apresentando a mesa de ceia posta, com o assado, farofa e panetone" width="1280" height="853" loading="lazy">
+    </figure>
+    <div class="final-icone"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 17 9h-2.6L19 15H5l4.6-6H7z"/><path d="M12 15v6.5"/></svg></div>
+    <h2>Este ano, a ceia vai ser <em>do jeito da Nona Lucinda.</em></h2>
+    <p>100 receitas, cardápios prontos para 4, 8 e 12 pessoas, 4 bônus e o cronograma do dia 24 — para você sentar à mesa junto com a família.</p>
+    <p class="preco-final">Edição Completa por <strong>R$ 19,90</strong></p>
+    <p style="font-size:15.5px">Pagamento único · garantia de 7 dias · ou a Básica, com 50 receitas, por R$ 12,90</p>
+    <div class="cta-row">
+      <a class="btn" href="#checkout">
+        Quero a ceia completa
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="garantia-mini">
+      <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pagamento único</span>
+      <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Garantia de 7 dias</span>
+      <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/></svg>Produto digital em PDF</span>
+    </div>
+    <p class="aviso-checkout"><strong>Checkout ainda não ligado:</strong> este botão leva a <strong>#checkout</strong> até o link da Kiwify/Cakto ser conectado.</p>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="marca"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 17 9h-2.6L19 15H5l4.6-6H7z"/><path d="M12 15v6.5"/></svg>Ceia de Natal da&nbsp;<span>Nona Lucinda</span></div>
+    <div>Produto digital em PDF · 100 receitas em 4 volumes</div>
+    <div>Garantia de 7 dias · Básica R$ 12,90 · Completa R$ 19,90</div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <div class="sc-preco"><strong>R$ 19,90</strong><span>Completa · 100 receitas</span></div>
+  <a class="btn" href="#checkout">Quero a Completa</a>
+</div>
+
+<script>
+(function(){
+  var abas = Array.prototype.slice.call(document.querySelectorAll('.aba'));
+  function selecionar(aba, focar){
+    abas.forEach(function(a){
+      var ativa = a === aba;
+      a.setAttribute('aria-selected', ativa ? 'true' : 'false');
+      a.tabIndex = ativa ? 0 : -1;
+      document.getElementById(a.getAttribute('aria-controls')).hidden = !ativa;
+    });
+    if (focar) aba.focus();
+  }
+  abas.forEach(function(aba, i){
+    aba.addEventListener('click', function(){ selecionar(aba, false); });
+    aba.addEventListener('keydown', function(e){
+      var destino = null;
+      if (e.key === 'ArrowRight') destino = abas[(i + 1) % abas.length];
+      if (e.key === 'ArrowLeft') destino = abas[(i - 1 + abas.length) % abas.length];
+      if (e.key === 'Home') destino = abas[0];
+      if (e.key === 'End') destino = abas[abas.length - 1];
+      if (destino){ e.preventDefault(); selecionar(destino, true); }
+    });
+  });
+
+  var barra = document.querySelector('.sticky-cta');
+  function alternarBarra(){
+    barra.classList.toggle('visivel', window.scrollY > 720);
+  }
+  window.addEventListener('scroll', alternarBarra, {passive:true});
+  alternarBarra();
+})();
+</script>
+
+<script>
+(function(){
+  // Dias até o Natal (25 de dezembro), calculados da data real
+  var alvo = document.getElementById('dias-natal');
+  if (alvo) {
+    var hoje = new Date(); hoje.setHours(0,0,0,0);
+    var natal = new Date(hoje.getFullYear(), 11, 25);
+    if (hoje > natal) natal = new Date(hoje.getFullYear() + 1, 11, 25);
+    var dias = Math.round((natal - hoje) / 86400000);
+    if (dias === 0) {
+      alvo.innerHTML = 'É hoje: <strong>Feliz Natal!</strong>';
+    } else {
+      alvo.innerHTML = 'Falta apenas <strong>' + dias + (dias === 1 ? ' dia' : ' dias') + '</strong> para o Natal';
+    }
+  }
+
+  // Timer da promoção: 20 minutos contando
+  var relogio = document.getElementById('timer-promo');
+  if (relogio) {
+    var restante = 20 * 60;
+    function mostrar(){
+      var m = Math.floor(restante / 60), seg = restante % 60;
+      relogio.textContent = (m < 10 ? '0' : '') + m + ':' + (seg < 10 ? '0' : '') + seg;
+    }
+    mostrar();
+    setInterval(function(){
+      restante = restante > 0 ? restante - 1 : 20 * 60;
+      mostrar();
+    }, 1000);
+  }
+})();
+</script>
+</body>
+</html>
