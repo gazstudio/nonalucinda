@@ -794,7 +794,7 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
           <li class="nao"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Os 4 bônus da Completa</li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Garantia de 7 dias</li>
         </ul>
-        <a class="btn verde" href="#checkout">Quero a Básica por R$ 12,90</a>
+        <a class="btn verde" href="https://pay.cakto.com.br/ohjr7tz_1438594">Quero a Básica por R$ 12,90</a>
       </article>
 
       <article class="plano destaque">
@@ -1016,8 +1016,8 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
 
 <script>
 (function(){
-  // Rastreamento de clique para o checkout da Edição Completa (Pixel da Meta)
-  var botoesCheckout = document.querySelectorAll('a[href="https://pay.cakto.com.br/jeef9s5_1435626"]');
+  // Rastreamento de clique para os checkouts da Edição Completa e da Edição Básica (Pixel da Meta)
+  var botoesCheckout = document.querySelectorAll('a[href="https://pay.cakto.com.br/jeef9s5_1435626"], a[href="https://pay.cakto.com.br/ohjr7tz_1438594"]');
   Array.prototype.forEach.call(botoesCheckout, function(botao){
     botao.addEventListener('click', function(){
       if (typeof fbq !== 'undefined') {
