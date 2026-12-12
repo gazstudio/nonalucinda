@@ -1013,5 +1013,19 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
   }
 })();
 </script>
+
+<script>
+(function(){
+  // Rastreamento de clique para o checkout da Edição Completa (Pixel da Meta)
+  var botoesCheckout = document.querySelectorAll('a[href="https://pay.cakto.com.br/jeef9s5_1435626"]');
+  Array.prototype.forEach.call(botoesCheckout, function(botao){
+    botao.addEventListener('click', function(){
+      if (typeof fbq !== 'undefined') {
+        fbq('track', 'InitiateCheckout');
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
