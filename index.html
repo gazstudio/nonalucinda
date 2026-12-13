@@ -285,7 +285,38 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
   }
   .nona-pontos svg{color:var(--dourado-claro);flex:none}
 
+  /* ---------- veja por dentro ---------- */
+  .dentro{background:var(--branco);border-bottom:1px solid var(--linha)}
+  .dentro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:920px;margin:42px auto 0}
+  .pagina-pdf{
+    margin:0;background:var(--creme);border:1px solid var(--linha);border-radius:18px;
+    padding:14px 14px 18px;box-shadow:0 18px 38px rgba(30,61,43,.10);
+  }
+  .pagina-pdf img{
+    display:block;width:100%;height:auto;aspect-ratio:1240/1754;object-fit:cover;
+    border:1px solid var(--linha);border-radius:10px;background:#fff;
+  }
+  .pagina-pdf figcaption{
+    margin-top:15px;display:flex;align-items:center;justify-content:center;gap:8px;
+    font-size:15.5px;font-weight:700;color:var(--verde);text-align:center;line-height:1.35;
+  }
+  .pagina-pdf figcaption svg{color:var(--vermelho);flex:none}
+  @media(max-width:760px){
+    .dentro-grid{grid-template-columns:1fr;gap:26px}
+    .pagina-pdf{width:min(400px,100%);margin:0 auto}
+  }
+
   /* ---------- oferta ---------- */
+  .entrega-nota{
+    margin:28px auto 0;max-width:900px;display:flex;gap:15px;align-items:flex-start;
+    background:var(--branco);border:1px solid var(--dourado);border-radius:16px;
+    padding:19px 24px;font-size:16px;color:var(--tinta);box-shadow:0 14px 30px rgba(30,61,43,.07);
+  }
+  .entrega-nota svg{flex:none;color:var(--vermelho);margin-top:2px}
+  .entrega-nota strong{color:var(--verde)}
+  @media(max-width:640px){
+    .entrega-nota{padding:17px 18px}
+  }
   .oferta-intro{text-align:center}
   .oferta-foto{max-width:300px;margin:30px auto 0;background:#fff;border:1px solid var(--linha);border-radius:22px;padding:14px;box-shadow:0 22px 44px rgba(30,61,43,.14)}
   .oferta-foto img{height:350px;object-fit:contain}
@@ -765,6 +796,30 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
   </div>
 </section>
 
+<!-- ================= VEJA POR DENTRO ================= -->
+<section class="dentro">
+  <div class="wrap">
+    <span class="eyebrow">Páginas reais do PDF</span>
+    <h2>Veja por dentro <em>do material</em></h2>
+    <p class="lead">Estas são páginas de verdade do arquivo que você recebe: a capa, uma receita e um cardápio pronto.</p>
+
+    <div class="dentro-grid">
+      <figure class="pagina-pdf">
+        <img src="assets/preview-capa.jpg" alt="Capa do PDF Ceia de Natal da Nona Lucinda, Edição Completa" width="1240" height="1754" loading="lazy">
+        <figcaption><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>Capa da Edição Completa</figcaption>
+      </figure>
+      <figure class="pagina-pdf">
+        <img src="assets/preview-receita.jpg" alt="Página de receita do PDF: Chester assado com laranja e mel" width="1240" height="1754" loading="lazy">
+        <figcaption><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s5 4.6 5 9.2A5 5 0 0 1 7 12.2c0-2 1-3.6 2-5.2.5 1.5 1.5 2.6 3 3.2C11 7.7 11 5.2 12 3z"/></svg>Receita do Volume 2, com medidas e dica da Nona</figcaption>
+      </figure>
+      <figure class="pagina-pdf">
+        <img src="assets/preview-cardapio.jpg" alt="Página de cardápio pronto do PDF com lista de compras" width="1240" height="1754" loading="lazy">
+        <figcaption><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>Cardápio pronto com lista de compras</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ================= EDIÇÕES ================= -->
 <section id="edicoes">
   <div class="wrap">
@@ -816,6 +871,11 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
         <a class="btn" href="https://pay.cakto.com.br/jeef9s5_1435626">Quero a Completa por R$ 19,90</a>
       </article>
     </div>
+
+    <p class="entrega-nota">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="m9 14.5 2 2 4-4"/></svg>
+      <span><strong>Produto digital em PDF.</strong> Acesso liberado após a confirmação do pagamento, para ler no celular ou no computador — e imprimir as receitas que for usar, se preferir.</span>
+    </p>
 
     <div class="tabela-caixa">
       <table>
