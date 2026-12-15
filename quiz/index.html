@@ -334,6 +334,24 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
     margin:14px auto 0;max-width:58ch;font-size:17px;color:var(--tinta-suave);
   }
 
+  /* ---------- depoimentos ---------- */
+  .depoimentos{
+    margin:38px auto 0;max-width:720px;
+  }
+  .depoimentos h2{
+    font-size:clamp(24px,4.2vw,31px);font-weight:600;color:var(--verde);
+    text-align:center;max-width:26ch;margin:0 auto;
+  }
+  .depoimentos h2 em{font-style:italic;color:var(--vermelho)}
+  .depoimentos-lista{
+    display:grid;gap:18px;margin-top:22px;
+  }
+  .depoimento-foto{
+    display:block;width:100%;height:auto;
+    border:1px solid var(--linha);border-radius:20px;
+    box-shadow:0 14px 32px rgba(30,61,43,.10);
+  }
+
   .oferta{
     margin-top:22px;text-align:center;background:var(--branco);
     border:1.5px solid var(--dourado);border-radius:24px;padding:38px 34px 34px;
@@ -598,6 +616,14 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
       <h2>Esse é apenas um gostinho do que você pode preparar!</h2>
       <p>Agora imagine ter tudo organizado para o Natal. Chega de procurar receitas, calcular quantidades e tentar descobrir o que preparar primeiro. Com a Ceia Completa da Nona Lucinda, você tem receitas, cardápios, lista de compras e cronograma em um só lugar.</p>
     </div>
+
+    <section class="depoimentos" aria-labelledby="depoimentos-titulo">
+      <h2 id="depoimentos-titulo">Quem já está organizando a ceia com a <em>Nona</em></h2>
+      <div class="depoimentos-lista">
+        <img class="depoimento-foto" src="../assets/depoimento-deisi.jpg" alt="Depoimento da Deisi E. sobre a Ceia de Natal da Nona Lucinda" width="1000" height="475" loading="lazy" decoding="async" />
+        <img class="depoimento-foto" src="../assets/depoimento-ceia-completa.jpg" alt="Depoimento de cliente sobre o quiz e a Ceia Completa da Nona Lucinda" width="1000" height="464" loading="lazy" decoding="async" />
+      </div>
+    </section>
 
     <div class="oferta">
       <h2 class="oferta-titulo">Conheça a Ceia Completa da Nona Lucinda</h2>
