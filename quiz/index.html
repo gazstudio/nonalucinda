@@ -242,6 +242,12 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
     font-size:14px;font-weight:600;color:#EFE6D2;background:rgba(250,246,238,.06);
   }
 
+  .resultado-foto{
+    display:block;width:100%;height:auto;margin-top:22px;
+    border:1px solid var(--linha);border-radius:22px;
+    box-shadow:0 14px 32px rgba(30,61,43,.10);
+  }
+
   .aviso-troca{
     margin-top:22px;background:#FBF1DA;border:1px dashed var(--dourado);
     border-radius:14px;padding:15px 18px;color:#6B4E14;font-size:15.5px;
@@ -350,6 +356,11 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
     margin:14px auto 0;max-width:54ch;font-size:16.5px;color:var(--tinta-suave);
     position:relative;
   }
+  .oferta-foto{
+    display:block;width:100%;max-width:340px;height:auto;
+    margin:26px auto 0;border:1px solid var(--linha);border-radius:18px;
+    position:relative;
+  }
   .oferta-recebe-titulo{
     font-size:clamp(20px,3.6vw,24px);font-weight:600;color:var(--verde);
     margin-top:30px;position:relative;
@@ -431,6 +442,7 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
     .resultado-cabeca{padding:40px 22px 34px}
     .momento,.bloco{padding:23px 21px 20px}
     .oferta{padding:32px 20px 28px}
+    .oferta-foto{max-width:272px}
     .oferta-acoes{align-items:stretch}
     .btn{width:100%;padding:16px 20px;font-size:17px}
     .bloco.tempo{flex-direction:column;gap:8px}
@@ -553,6 +565,8 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
       <div class="resumo-respostas" id="resumo-respostas"></div>
     </div>
 
+    <img class="resultado-foto" src="../assets/nona-forno.jpg" alt="Nona Lucinda tirando o assado dourado do forno" width="1000" height="666" loading="lazy" decoding="async" />
+
     <div class="aviso-troca" id="aviso-troca" hidden>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
       <p id="aviso-troca-texto"></p>
@@ -589,6 +603,7 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
       <h2 class="oferta-titulo">Conheça a Ceia Completa da Nona Lucinda</h2>
       <p class="oferta-subtitulo">100 receitas para montar uma ceia deliciosa, sem complicar sua vida.</p>
       <p class="oferta-descricao">Você recebe tudo organizado para escolher os pratos, calcular as compras e preparar sua ceia com muito mais tranquilidade.</p>
+      <img class="oferta-foto" src="../assets/mockup-ceia-completa.jpg" alt="Caixa da Ceia de Natal da Nona Lucinda, Edição Completa, 100 receitas em 4 volumes" width="720" height="1080" loading="lazy" decoding="async" />
       <h3 class="oferta-recebe-titulo">O que você recebe:</h3>
       <ul class="oferta-recebe">
         <li><span class="check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>100 receitas em 4 volumes</strong><span class="recebe-desc">Da entrada à sobremesa, com opções para montar uma mesa especial.</span></span></li>
