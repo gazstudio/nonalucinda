@@ -303,6 +303,30 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
   .bloco.tempo svg{flex:none;color:var(--vermelho);margin-top:3px}
   .bloco.tempo h3{color:#543D0C}
   .bloco.tempo p{color:#6B4E14}
+  .bloco.tempo .tempo-dica{
+    margin-top:12px;padding-top:12px;border-top:1px dotted var(--dourado);
+  }
+  .bloco.tempo .tempo-dica strong{color:#543D0C}
+
+  /* ---------- transição resultado -> oferta ---------- */
+  .transicao{
+    margin:38px auto 0;max-width:720px;text-align:center;
+  }
+  .transicao-regua{
+    display:block;width:64px;height:2px;margin:0 auto 20px;border-radius:999px;
+    background:var(--dourado);position:relative;
+  }
+  .transicao-regua::after{
+    content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;
+    background:var(--vermelho);transform:translate(-50%,-50%) rotate(45deg);
+  }
+  .transicao h2{
+    font-size:clamp(26px,4.6vw,34px);font-weight:600;color:var(--verde);
+    max-width:24ch;margin:0 auto;
+  }
+  .transicao p{
+    margin:14px auto 0;max-width:58ch;font-size:17px;color:var(--tinta-suave);
+  }
 
   .oferta{
     margin-top:22px;text-align:center;background:var(--branco);
@@ -313,9 +337,17 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
     content:"";position:absolute;inset:9px;border:1px dashed rgba(198,161,91,.55);
     border-radius:17px;pointer-events:none;
   }
-  .oferta .oferta-texto{
-    font-family:"Besley",Georgia,serif;font-size:clamp(19px,3.4vw,23px);
-    font-weight:600;color:var(--verde);max-width:44ch;margin:0 auto;line-height:1.4;
+  .oferta-titulo{
+    font-size:clamp(27px,4.8vw,36px);font-weight:600;color:var(--verde);
+    max-width:22ch;margin:0 auto;position:relative;
+  }
+  .oferta-subtitulo{
+    font-family:"Besley",Georgia,serif;font-style:italic;
+    font-size:clamp(18px,3.2vw,21px);font-weight:600;color:var(--vermelho);
+    max-width:40ch;margin:12px auto 0;line-height:1.4;position:relative;
+  }
+  .oferta-descricao{
+    margin:14px auto 0;max-width:54ch;font-size:16.5px;color:var(--tinta-suave);
     position:relative;
   }
   .oferta-recebe-titulo{
@@ -327,45 +359,45 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
     text-align:left;position:relative;
   }
   .oferta-recebe li{
-    display:flex;align-items:center;gap:13px;padding:9px 2px;
+    display:flex;align-items:flex-start;gap:13px;padding:11px 2px;
     border-bottom:1px dotted var(--linha);
-    font-size:16.5px;font-weight:600;color:var(--tinta);line-height:1.4;
+    font-size:16.5px;font-weight:700;color:var(--tinta);line-height:1.4;
   }
   .oferta-recebe li:last-child{border-bottom:none}
   .oferta-recebe .check{
-    flex:none;width:27px;height:27px;border-radius:50%;
+    flex:none;width:27px;height:27px;margin-top:1px;border-radius:50%;
     display:grid;place-items:center;
     border:1.5px solid var(--dourado);background:var(--creme);color:var(--vermelho);
+  }
+  .oferta-recebe .recebe-desc{
+    display:block;margin-top:2px;font-size:15.5px;font-weight:500;
+    color:var(--tinta-suave);line-height:1.45;
   }
   .oferta-entrega{
     margin:20px auto 0;max-width:56ch;font-size:15.5px;color:var(--tinta-suave);
     position:relative;
   }
-  .oferta-garantia{
-    display:flex;align-items:center;justify-content:center;gap:9px;
-    margin-top:18px;font-size:15.5px;font-weight:700;color:var(--verde);
+  .oferta-preco{
+    margin-top:16px;font-size:18px;font-weight:800;color:var(--verde);
     position:relative;
   }
-  .oferta-garantia svg{flex:none;color:var(--vermelho)}
+  .oferta-garantia{
+    margin-top:8px;font-size:15.5px;font-weight:700;color:var(--verde);
+    position:relative;
+  }
   .oferta-acoes{
-    display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;
-    margin-top:26px;position:relative;
+    display:flex;justify-content:center;
+    margin-top:28px;position:relative;
   }
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:10px;
-    min-height:58px;padding:15px 32px;border-radius:999px;text-decoration:none;
-    background:var(--vermelho);color:#FFF7EA;font-weight:800;font-size:17.5px;
+    min-height:62px;padding:16px 38px;border-radius:999px;text-decoration:none;
+    background:var(--vermelho);color:#FFF7EA;font-weight:800;font-size:18px;
+    letter-spacing:.02em;border:2px solid var(--dourado-claro);
     box-shadow:0 12px 26px rgba(166,30,43,.30);text-align:center;
     transition:background .18s ease,transform .18s ease;
   }
   .btn:hover{background:var(--vermelho-escuro);transform:translateY(-1px)}
-  .btn-compra{
-    display:inline-flex;align-items:center;justify-content:center;
-    min-height:58px;padding:14px 28px;border-radius:999px;text-decoration:none;
-    border:2px solid var(--verde);color:var(--verde);font-weight:800;font-size:16.5px;
-    background:transparent;text-align:center;transition:background .18s ease,color .18s ease;
-  }
-  .btn-compra:hover{background:var(--verde);color:var(--creme)}
   .aviso-checkout{
     margin:18px auto 0;max-width:58ch;font-size:13.5px;color:#7A5A1E;
     background:#FBF1DA;border:1px dashed var(--dourado);border-radius:10px;
@@ -399,8 +431,8 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
     .resultado-cabeca{padding:40px 22px 34px}
     .momento,.bloco{padding:23px 21px 20px}
     .oferta{padding:32px 20px 28px}
-    .oferta-acoes{flex-direction:column;align-items:stretch}
-    .btn,.btn-compra{width:100%}
+    .oferta-acoes{align-items:stretch}
+    .btn{width:100%;padding:16px 20px;font-size:17px}
     .bloco.tempo{flex-direction:column;gap:8px}
   }
   @media(prefers-reduced-motion:reduce){
@@ -534,7 +566,7 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
         <p id="texto-mesa"></p>
       </article>
       <article class="bloco medo">
-        <h3>E o seu maior medo?</h3>
+        <h3 id="medo-titulo"></h3>
         <p id="texto-medo"></p>
       </article>
       <article class="bloco tempo" id="bloco-tempo">
@@ -542,32 +574,35 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
         <div>
           <h3 id="tempo-titulo"></h3>
           <p id="tempo-texto"></p>
+          <p class="tempo-dica"><strong>Para caprichar no forno:</strong> <span id="tempo-dica-texto"></span></p>
         </div>
       </article>
     </div>
 
+    <div class="transicao">
+      <span class="transicao-regua" aria-hidden="true"></span>
+      <h2>Esse é apenas um gostinho do que você pode preparar!</h2>
+      <p>Agora imagine ter tudo organizado para o Natal. Chega de procurar receitas, calcular quantidades e tentar descobrir o que preparar primeiro. Com a Ceia Completa da Nona Lucinda, você tem receitas, cardápios, lista de compras e cronograma em um só lugar.</p>
+    </div>
+
     <div class="oferta">
-      <p class="oferta-texto">Este cardápio faz parte da Ceia Completa — 100 receitas em 4 volumes, cardápios prontos com lista de compras e 4 bônus, por R$ 19,90, pagamento único, garantia de 7 dias.</p>
-      <h3 class="oferta-recebe-titulo">O que você recebe na Edição Completa:</h3>
+      <h2 class="oferta-titulo">Conheça a Ceia Completa da Nona Lucinda</h2>
+      <p class="oferta-subtitulo">100 receitas para montar uma ceia deliciosa, sem complicar sua vida.</p>
+      <p class="oferta-descricao">Você recebe tudo organizado para escolher os pratos, calcular as compras e preparar sua ceia com muito mais tranquilidade.</p>
+      <h3 class="oferta-recebe-titulo">O que você recebe:</h3>
       <ul class="oferta-recebe">
-        <li><span class="check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>100 receitas em 4 volumes</li>
-        <li><span class="check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>6 cardápios prontos para 4, 8 ou 12 pessoas</li>
-        <li><span class="check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Lista de compras separada por seção do mercado</li>
-        <li><span class="check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Ordem de preparo e cronograma do dia 24</li>
-        <li><span class="check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>4 bônus incluídos</li>
+        <li><span class="check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>100 receitas em 4 volumes</strong><span class="recebe-desc">Da entrada à sobremesa, com opções para montar uma mesa especial.</span></span></li>
+        <li><span class="check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>6 cardápios prontos</strong><span class="recebe-desc">Para 4, 8 ou 12 pessoas, com opções econômicas e completas.</span></span></li>
+        <li><span class="check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Lista de compras organizada</strong><span class="recebe-desc">Separada por seção do supermercado para facilitar suas compras.</span></span></li>
+        <li><span class="check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Ordem de preparo e cronograma do dia 24</strong><span class="recebe-desc">Saiba o que adiantar, quando começar e como organizar o preparo de cada prato.</span></span></li>
+        <li><span class="check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>4 bônus especiais</strong><span class="recebe-desc">Materiais extras para complementar sua experiência.</span></span></li>
       </ul>
       <p class="oferta-entrega">Produto digital em PDF. Você recebe por e-mail o acesso ao material no Google Drive, para ler no celular ou no computador — e imprimir se preferir.</p>
       <div class="oferta-acoes">
-        <a class="btn" href="../">
-          Ver a Ceia Completa
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-        </a>
-        <a class="btn-compra" id="btn-checkout" href="https://pay.cakto.com.br/jeef9s5_1435626">Quero a Ceia Completa por R$ 19,90</a>
+        <a class="btn" id="btn-checkout" href="https://pay.cakto.com.br/jeef9s5_1435626">QUERO MINHA CEIA COMPLETA →</a>
       </div>
-      <p class="oferta-garantia">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3Z"/><path d="m9 11.5 2.2 2.2L15.5 9.5"/></svg>
-        Garantia de 7 dias — se não gostar, devolvemos 100% do valor.
-      </p>
+      <p class="oferta-preco">Pagamento único de R$ 14,99.</p>
+      <p class="oferta-garantia">🛡 Garantia de 7 dias. Se não gostar, devolvemos 100% do valor.</p>
       <button type="button" class="refazer" id="btn-refazer">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
         Refazer o quiz
@@ -586,40 +621,40 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
 
   var PERGUNTAS = [
     {
-      titulo: "Quantas pessoas vão sentar à sua mesa?",
+      titulo: "Para quantas pessoas você vai preparar a ceia?",
       opcoes: ["4 pessoas", "8 pessoas", "12 pessoas"]
     },
     {
-      titulo: "Como você quer gastar na ceia?",
+      titulo: "Qual ceia combina mais com você?",
       opcoes: [
-        "Econômica — mesa farta sem estourar a conta",
-        "Farta — mesa cheia, sem economizar"
+        "Econômica — quero uma mesa bonita e farta, sem gastar demais.",
+        "Completa — quero caprichar e preparar uma mesa especial."
       ]
     },
     {
-      titulo: "Quanto tempo você quer passar na cozinha no dia 24?",
+      titulo: "Quanto tempo você quer dedicar à cozinha no dia 24?",
       opcoes: [
-        "O mínimo — prefiro o que dá para adiantar na véspera",
-        "Algumas horas — cozinho, mas sem passar o dia todo",
-        "O dia todo — gosto de cozinhar e quero caprichar"
+        "O mínimo possível — quero deixar quase tudo pronto na véspera.",
+        "Algumas horas — gosto de cozinhar, mas quero aproveitar a família.",
+        "Sem pressa — adoro preparar cada detalhe da ceia."
       ]
     },
     {
-      titulo: "Qual é o seu maior medo neste Natal?",
+      titulo: "O que mais preocupa você na hora de organizar a ceia?",
       opcoes: [
-        "A ceia não dar certo",
-        "Não saber o que fazer nem quanto comprar",
-        "Passar o dia 24 inteiro na cozinha",
-        "A conta do mercado assustar"
+        "Alguma receita dar errado.",
+        "Não saber o que preparar nem quanto comprar.",
+        "Passar o dia inteiro na cozinha.",
+        "Gastar demais no supermercado."
       ]
     },
     {
-      titulo: "Qual prato não pode faltar na sua mesa?",
+      titulo: "Qual prato não pode faltar na sua ceia?",
       opcoes: [
-        "Ave assada (peru, chester ou frango)",
-        "Carne assada (pernil ou lombo)",
-        "Peixe ou bacalhau",
-        "Tanto faz — quero a ceia clássica"
+        "Ave assada — peru, chester ou frango.",
+        "Carne assada — pernil ou lombo.",
+        "Peixe ou bacalhau.",
+        "Quero uma ceia clássica, com um pouco de tudo."
       ]
     }
   ];
@@ -676,12 +711,42 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
     }
   };
 
-  var FRASES_MEDO = [
-    "Todas as receitas trazem medidas certinhas e rendimento por pessoa, para a ceia dar certo de primeira.",
-    "A lista de compras já vem com as quantidades calculadas para o seu número de pessoas — é só riscar o que você já tem em casa.",
-    "O cronograma do dia 24 organiza manhã, tarde e noite, e boa parte fica pronta na véspera.",
-    "A versão econômica usa ingredientes de mercado, sem nada difícil de achar."
+  /* Solução personalizada conforme a resposta da pergunta 4 (maior preocupação) */
+  var SOLUCOES_MEDO = [
+    {
+      titulo: "Você vai preparar tudo com mais segurança!",
+      texto: "Receitas explicadas passo a passo para ajudar você a preparar cada prato e deixar sua ceia muito mais tranquila."
+    },
+    {
+      titulo: "Você não precisa quebrar a cabeça!",
+      texto: "Tenha cardápios prontos, quantidades organizadas e lista de compras para saber exatamente o que preparar e levar do supermercado."
+    },
+    {
+      titulo: "Seu Natal também é para aproveitar!",
+      texto: "Com receitas que podem ser adiantadas e um cronograma de preparo, você consegue organizar sua ceia sem passar o dia inteiro na cozinha."
+    },
+    {
+      titulo: "Uma ceia especial sem sustos no mercado!",
+      texto: "Encontre opções econômicas, quantidades planejadas e uma lista de compras organizada para evitar gastos desnecessários e desperdícios."
+    }
   ];
+
+  /* Dica do prato principal, conforme o prato que foi para o cardápio */
+  function dicaPrincipal(principal) {
+    if (/Bacalhau|Bacalhoada/.test(principal)) {
+      return "Monte em camadas e regue com bastante azeite antes de levar ao forno — é ele que deixa o bacalhau macio e as batatas cheias de sabor.";
+    }
+    if (/Peru/.test(principal)) {
+      return "Regue o peru com a manteiga de ervas durante o forno e deixe descansar alguns minutos antes de fatiar — a carne fica macia e suculenta.";
+    }
+    if (/Frango/.test(principal)) {
+      return "Regue o frango com o próprio molho da assadeira na metade do tempo — a pele doura bem e a carne continua suculenta.";
+    }
+    if (/Pernil/.test(principal)) {
+      return "Asse o pernil sem pressa, regando com o molho da assadeira, e deixe descansar antes de fatiar — fica macio e cheio de sabor.";
+    }
+    return "Não deixe o lombo passar do ponto: pincele o molho de mostarda e mel no final para caramelizar sem ressecar a carne.";
+  }
 
   var LETRAS = ["a", "b", "c", "d"];
   var respostas = [null, null, null, null, null];
@@ -900,8 +965,8 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
     resumo.innerHTML = "";
     [
       PERGUNTAS[0].opcoes[respostas[0]],
-      respostas[1] === 0 ? "Econômica" : "Farta",
-      ["O mínimo na cozinha", "Algumas horas na cozinha", "O dia todo na cozinha"][respostas[2]]
+      respostas[1] === 0 ? "Econômica" : "Completa",
+      ["O mínimo possível na cozinha", "Algumas horas na cozinha", "Sem pressa na cozinha"][respostas[2]]
     ].forEach(function (texto) {
       var chip = document.createElement("span");
       chip.textContent = texto;
@@ -932,7 +997,8 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
     grade.appendChild(blocoMomento("Sobremesas", "sobremesas", cardapio.sobremesas, false));
 
     document.getElementById("texto-mesa").textContent = cardapio.mesa;
-    document.getElementById("texto-medo").textContent = FRASES_MEDO[respostas[3]];
+    document.getElementById("medo-titulo").textContent = SOLUCOES_MEDO[respostas[3]].titulo;
+    document.getElementById("texto-medo").textContent = SOLUCOES_MEDO[respostas[3]].texto;
 
     var tempoTitulo = document.getElementById("tempo-titulo");
     var tempoTexto = document.getElementById("tempo-texto");
@@ -940,16 +1006,13 @@ src="https://www.facebook.com/tr?id=1722312319608726&ev=PageView&noscript=1"
       tempoTitulo.textContent = "Para adiantar na véspera";
       tempoTexto.textContent = "Sobremesas de geladeira, patês e tortas frias do seu cardápio podem ficar prontos na véspera. E o cronograma do dia 24, que vem na Ceia Completa, organiza manhã, tarde e noite para você só finalizar e servir — sem passar o dia na cozinha.";
     } else if (respostas[2] === 2) {
-      tempoTitulo.textContent = "Para caprichar no forno";
-      if (/Peru|Pernil/.test(principal)) {
-        tempoTexto.textContent = "O prato principal do seu cardápio é de forno longo, do jeito que você gosta: peru e pernil assam por horas, sem pressa, enquanto você prepara o resto com calma e capricha nos detalhes.";
-      } else {
-        tempoTexto.textContent = "Com o dia todo, dá para caprichar sem pressa. E se quiser um prato de forno longo, como peru ou pernil assando por horas, eles também estão entre as 100 receitas da Ceia Completa.";
-      }
+      tempoTitulo.textContent = "Sem pressa, do seu jeito";
+      tempoTexto.textContent = "Você adora preparar cada detalhe, então aproveite: o cronograma do dia 24 organiza a ordem dos pratos para nada sair atrasado — e você capricha em cada um com calma.";
     } else {
       tempoTitulo.textContent = "Algumas horas, sem exagero";
-      tempoTexto.textContent = "Boa parte do cardápio dá para adiantar na véspera, e o cronograma do dia 24 organiza o resto em manhã, tarde e noite. Você cozinha com calma, sem passar o dia todo na cozinha.";
+      tempoTexto.textContent = "Boa parte do cardápio dá para adiantar na véspera, e o cronograma do dia 24 organiza o resto em manhã, tarde e noite. Você cozinha com calma e ainda aproveita a família.";
     }
+    document.getElementById("tempo-dica-texto").textContent = dicaPrincipal(principal);
 
     telaResultado.classList.remove("animar");
     void telaResultado.offsetWidth;
